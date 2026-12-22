@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+    paths: ["scripts/**", "tests/**", "assets/**", "index.html", ".github/workflows/tests.yml"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Unit tests and chart/data contract
+        run: python -m unittest discover -s tests -v
+      - name: Every chart draws in headless Chrome (daily and weekly views)
+        run: python scripts/check_render.py

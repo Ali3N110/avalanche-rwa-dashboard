@@ -1,0 +1,73 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "47 3 * * *"   # 03:47 UTC daily, an off-peak minute
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest tests.test_pipeline -v
+
+      - name: Build and validate data
+        id: build
+        run: |
+          set +e
+          python scripts/build_data.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      # New data is published only if every chart can still read it and draw.
+      # On failure the data folder is reset, so the last good data stays live.
+      - name: Check every chart against the new data
+        id: charts
+        if: steps.build.outputs.code == '0'
+        run: |
+          set +e
+          python -m unittest tests.test_frontend_contract -v && python scripts/check_render.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ $code -ne 0 ]; then git checkout -- data && git clean -fdq data; fi
+          exit 0
+
+      - name: Commit data (health and caches are committed even when validation fails)
+        run: |
+          git config user.name "avalanche-rwa-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "data: refresh $(date -u +%Y-%m-%d) (exit ${{ steps.build.outputs.code }})"
+            git push
+          fi
+
+      - name: Fail the run if validation failed
+        if: steps.build.outputs.code != '0'
+        run: |
+          echo "::error::Build exited with ${{ steps.build.outputs.code }}. Last good data kept. See data/health.json and data/validation_failed.json."
+          exit 1
+
+      - name: Fail the run if a chart cannot draw the new data
+        if: steps.charts.outputs.code != '' && steps.charts.outputs.code != '0'
+        run: |
+          echo "::error::A chart could not read or draw the new data. Nothing was published; the last good data stays live. See the step above."
+          exit 1
