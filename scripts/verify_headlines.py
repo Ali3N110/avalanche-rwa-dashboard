@@ -13,6 +13,7 @@ import os
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -38,7 +39,10 @@ def get(url, body=None, tries=7):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=HDR), timeout=90) as r:
                 return json.loads(r.read())
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            ra = (e.headers.get("Retry-After") or "") if isinstance(e, urllib.error.HTTPError) and e.code == 429 else ""
+            if ra.isdigit() and int(ra) > 120:     # a long block: stop at once instead of asking again
+                sys.exit(f"{url.split('?')[0]}: rate limited, retry after {ra} s")
             if i == tries - 1:
                 raise
             time.sleep(4 * (i + 1))
