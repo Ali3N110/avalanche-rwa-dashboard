@@ -64,12 +64,17 @@ def top_share(balances, n):
 
 def usd(x):
     a = abs(x)
-    s = f"${a / 1e9:.2f}B" if a >= 1e9 else f"${a / 1e6:.1f}M" if a >= 1e6 else f"${a / 1e3:.0f}K" if a >= 1e3 else f"${a:.0f}"
+    s = f"${a / 1e9:.2f}B" if a >= 1e9 else f"${a / 1e6:.1f}M" if a >= 1e6 else f"${a / 1e3:.0f}K" if a >= 1e4 else f"${a:,.0f}"
     return s
 
 
 def share(pct):
     return "less than 0.1%" if pct < 0.1 else f"{pct:.1f}%"
+
+
+def held(pct, holders):
+    """Largest holder in words. 100% only when it is the single holder, never because of rounding."""
+    return "all" if holders == 1 else "nearly all" if pct >= 99.5 else f"{pct:.0f}%"
 
 
 def moved(pct, flat=0.5):
@@ -94,7 +99,7 @@ def findings(k):
                     "Most of the change came from tokens issued or burned, not from prices." if abs(f) > abs(e) else "Most of the change came from prices, not from tokens issued or burned.")
                 + (f" {k['flow_top_name']} had the largest net move, {'+' if k['flow_top'] > 0 else '-'}{usd(k['flow_top'])}." if k.get("flow_top_name") else "")})
     out.append({"id": "concentration", "title": f"{k['top2_names']} are {k['top2_pct']:.0f}% of the total.",
-                "text": f"One address holds {k['top1_holder_pct']:.0f}% of {k['top_asset']} and one holds {k['second_holder_pct']:.0f}% of {k['second_asset']}. An address can stand for many clients."})
+                "text": f"One address holds {held(k['top1_holder_pct'], k['top_asset_holders'])} of {k['top_asset']} and one holds {held(k['second_holder_pct'], k['second_asset_holders'])} of {k['second_asset']}. An address can stand for many clients."})
     out.append({"id": "usage", "title": f"{usd(k['transfers_30d'])} moved between holders in 30 days.",
                 "text": f"That is {share(k['transfers_30d'] / k['value'] * 100)} of the total value. Mints, burns and transfers to official redemption wallets are not included. "
                         f"Another {usd(k['to_redemption_30d'])} went to redemption wallets."})

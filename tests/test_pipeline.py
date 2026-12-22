@@ -157,7 +157,7 @@ class Prices(unittest.TestCase):
 
 class Findings(unittest.TestCase):
     BASE = dict(day="2026-12-21", value=700e6, value_30d=800e6, change_30d_pct=-12.5, peak=1e9, peak_day="2026-07-16", flow_30d=-95e6, price_30d=-5e6, flow_top_name="BUIDL",
-                flow_top=-40e6, top2_names="BUIDL and JAAA", top2_pct=80, top_asset="BUIDL", top1_holder_pct=85, second_asset="JAAA", second_holder_pct=100, transfers_30d=2e6, to_redemption_30d=4e7)
+                flow_top=-40e6, top2_names="BUIDL and JAAA", top2_pct=80, top_asset="BUIDL", top1_holder_pct=85, second_asset="JAAA", second_holder_pct=100, top_asset_holders=6, second_asset_holders=3, transfers_30d=2e6, to_redemption_30d=4e7)
 
     def test_direction_follows_numbers(self):
         down = M.findings(self.BASE)
@@ -168,6 +168,13 @@ class Findings(unittest.TestCase):
         self.assertIn("Mints exceeded burns", up[1]["title"])
         self.assertIn("+$50.0M", up[1]["text"])
         self.assertIn("nearly unchanged", M.findings({**self.BASE, "change_30d_pct": 0.1})[0]["title"])
+
+    def test_largest_holder_is_never_rounded_up_to_all(self):
+        self.assertIn("nearly all of JAAA", M.findings(self.BASE)[2]["text"])
+        self.assertIn("one holds all of JAAA", M.findings({**self.BASE, "second_asset_holders": 1})[2]["text"])
+
+    def test_small_amounts_keep_their_digits(self):
+        self.assertIn("$1,614 moved", M.findings({**self.BASE, "transfers_30d": 1614.08})[3]["title"])
 
     def test_no_causes_and_no_dashes(self):
         txt = json.dumps(M.findings(self.BASE), ensure_ascii=False)

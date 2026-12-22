@@ -72,6 +72,26 @@ Every run writes `data/validation.json` and `data/health.json`. If a hard check 
 
 `scripts/verify_headlines.py` recomputes all KPIs with separate code: a different block index, single contract calls and a different Routescan endpoint. Add `--live` to compare with the public page.
 
+## Gap with rwa.xyz
+
+Compared by hand on 2026-12-22, before launch. The figures here are for the end of 2026-12-21 UTC.
+
+| Step | USD, millions |
+|---|---|
+| Total here | 748.6 |
+| Counted here, not matched to a row on rwa.xyz (XTRADEFLOW, XEMMF) | -14.0 |
+| Price and timing differences, nearly all SECZ (NYSE close here) | -1.9 |
+| **The same 13 assets on rwa.xyz** | **732.7** |
+| AZX1, which rests on the issuer's own offering price | +335.5 |
+| OpenTrade DeFi and liquidity vaults | +54.1 |
+| No Avalanche address found in an official source (GACLO-1, AoABTd, SKHC, PARAVII, nOPAL, VOLTx, TFND) | +57.4 |
+| Republic Note, no reliable price | +9.9 |
+| SIERRA, already counted through its vault tokens | +5.1 |
+| Other small rows | +4.8 |
+| **Total on rwa.xyz** | **1,199.6** |
+
+Steps are rounded. Two other public figures could not be rebuilt. Alea Research's $930M has no category large enough to hold AZX1 at its rwa.xyz value. Avalanche's "over $1.5B" names no data source.
+
 ## Limits
 
 - Coverage is partial. Assets without a verified address or price are missing on purpose, and the page states the share covered.

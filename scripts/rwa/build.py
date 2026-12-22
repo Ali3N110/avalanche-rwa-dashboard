@@ -353,6 +353,7 @@ def build(now=None):
             "flow_30d": win(allm["flow"], 30), "price_30d": win(allm["price"], 30), "flow_top_name": A[ft]["symbol"], "flow_top": fl30[ft],
             "top2_names": f"{big[0]['symbol']} and {big[1]['symbol']}", "top2_pct": (big[0]["value"] + big[1]["value"]) / tot[lcd] * 100,
             "top_asset": big[0]["symbol"], "top1_holder_pct": big[0]["top1"], "second_asset": big[1]["symbol"], "second_holder_pct": big[1]["top1"],
+            "top_asset_holders": big[0]["holders"], "second_asset_holders": big[1]["holders"],
             "transfers_30d": win(allm["transfers"], 30), "to_redemption_30d": win(redemptions, 30)}
     out["findings"] = {"as_of": lcd, "numbers": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in fnum.items()}, "rows": M.findings(fnum)}
     pc = lambda a_, b_: _r(S.pct_change(a_, b_))  # noqa: E731
