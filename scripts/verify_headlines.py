@@ -11,6 +11,7 @@ import concurrent.futures as cf
 import json
 import os
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -48,11 +49,22 @@ def get(url, body=None, tries=7):
             time.sleep(4 * (i + 1))
 
 
+MEMO = os.path.join(tempfile.gettempdir(), "rwa_verify_reads.json")   # reads at past blocks never change, so a stopped run can go on
+_memo = {}
+
+
 def rpc(method, params):
+    key = json.dumps([method, params])
+    if key not in _memo:
+        _memo[key] = _rpc(method, params)
+    return _memo[key]
+
+
+def _rpc(method, params):
     for i in range(5):
         j = get(RPC, {"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
         if "result" in j:
-            return j["result"]
+            return {"timestamp": j["result"]["timestamp"]} if method == "eth_getBlockByNumber" else j["result"]
         if "revert" in str(j.get("error")).lower():
             return "0x"
         time.sleep(2 * (i + 1))
@@ -210,4 +222,19 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if os.path.exists(MEMO) and time.time() - os.path.getmtime(MEMO) < 6 * 3600:
+        with open(MEMO, encoding="utf-8") as f:
+            _memo.update(json.load(f))
+    try:
+        main()
+        done = True
+    except SystemExit as e:
+        done = not isinstance(e.code, str)
+        raise
+    finally:
+        if "done" in globals() and done:
+            if os.path.exists(MEMO):
+                os.remove(MEMO)
+        else:
+            with open(MEMO, "w", encoding="utf-8") as f:
+                json.dump(dict(_memo), f)
