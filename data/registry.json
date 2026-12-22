@@ -1,0 +1,746 @@
+{
+ "chain_id": 43114,
+ "categories": {
+  "treasury": "Treasuries and money market",
+  "credit": "Credit funds",
+  "vault": "OpenTrade yield vaults",
+  "equity": "Equities"
+ },
+ "groups": {
+  "blackrock": "BlackRock (BUIDL)",
+  "anemoy": "Janus Henderson Anemoy",
+  "securitize": "Securitize Corp. (SECZ)",
+  "opentrade": "OpenTrade",
+  "other": "Other issuers"
+ },
+ "labels": [
+  {
+   "address": "0x7107DD8F56642327945294a18A4280C78e153644",
+   "label": "Grove ALM proxy",
+   "source": "https://github.com/grove-labs/grove-address-registry/blob/master/src/Avalanche.sol"
+  },
+  {
+   "address": "0x8780Dd016171B91E4Df47075dA0a947959C34200",
+   "label": "Securitize redemption wallet (BUIDL)",
+   "source": "https://public-feed.securitize.io/asset-info?symbol=BUIDL"
+  },
+  {
+   "address": "0xbb543C77436645C8b95B64eEc39E3C0d48D4842b",
+   "label": "Securitize redemption wallet",
+   "source": "https://public-feed.securitize.io/asset-info?symbol=ACRED"
+  },
+  {
+   "address": "0xBC7C0b1b9C61f35068561077FbaA163707128597",
+   "label": "Sierra issuer vault",
+   "source": "https://docs.sierra.money/building-with-sierra/blockchain-addresses"
+  },
+  {
+   "address": "0xaeb1fa0853c7c98eab10fcf0ea669ae3d07fbb10",
+   "label": "sBUIDL contract (own name onchain)",
+   "source": "https://snowtrace.io/token/0xaeb1fa0853c7c98eab10fcf0ea669ae3d07fbb10"
+  },
+  {
+   "address": "0xb5236646ae76590056c024f32113655a8a981168",
+   "label": "sACRED contract (own name onchain)",
+   "source": "https://snowtrace.io/token/0xb5236646ae76590056c024f32113655a8a981168"
+  }
+ ],
+ "announcements": [
+  {
+   "name": "Superstate funds",
+   "date": "2026-12-15",
+   "status": "Integration announced. No Avalanche contract in Superstate's docs.",
+   "checked": "2026-12-22",
+   "source": "https://docs.superstate.com/investors/smart-contracts"
+  }
+ ],
+ "assets": [
+  {
+   "id": "BUIDL",
+   "name": "BlackRock USD Institutional Digital Liquidity Fund",
+   "issuer": "BlackRock",
+   "platform": "Securitize",
+   "category": "treasury",
+   "group": "blackrock",
+   "contract": "0x53FC82f14F009009b440a706e31c9021E1196A2F",
+   "symbol": "BUIDL",
+   "decimals": 6,
+   "price": {
+    "method": "fixed_usd",
+    "value": 1.0,
+    "source": "https://securitize.io/funds/blackrock-buidl",
+    "basis": "Securitize lists a target NAV of $1.00 per token."
+   },
+   "address_source": "https://public-feed.securitize.io/asset-info?symbol=BUIDL",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Fixed price. Income is paid as new tokens.",
+   "classify": "securitize",
+   "redemption_wallets": [
+    "0x8780Dd016171B91E4Df47075dA0a947959C34200"
+   ],
+   "launch": "2024-11-04"
+  },
+  {
+   "id": "VBILL",
+   "name": "VanEck Treasury Fund",
+   "issuer": "VanEck",
+   "platform": "Securitize",
+   "category": "treasury",
+   "group": "other",
+   "contract": "0x7F4546eF315Efc65336187Fe3765ea779Ac90183",
+   "symbol": "VBILL",
+   "decimals": 6,
+   "price": {
+    "method": "fixed_usd",
+    "value": 1.0,
+    "source": "https://www.streetinsider.com/PRNewswire/VanEck+Launches+First+Tokenized+Fund%2C+VBILL+on+Securitize/24785123.html",
+    "basis": "The fund seeks a stable NAV of $1.00 per share."
+   },
+   "address_source": "https://public-feed.securitize.io/asset-info?symbol=VBILL",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Fixed price. Income is paid as new tokens.",
+   "classify": "securitize",
+   "redemption_wallets": [
+    "0xbb543C77436645C8b95B64eEc39E3C0d48D4842b"
+   ],
+   "launch": "2025-05-13"
+  },
+  {
+   "id": "BENJI",
+   "name": "Franklin OnChain U.S. Government Money Fund (FOBXX)",
+   "issuer": "Franklin Templeton",
+   "platform": "Benji",
+   "category": "treasury",
+   "group": "other",
+   "contract": "0xE08b4c1005603427420e64252a8b120cacE4D122",
+   "symbol": "BENJI",
+   "decimals": 18,
+   "price": {
+    "method": "fixed_usd",
+    "value": 1.0,
+    "source": "https://digitalassets.franklintempleton.com/benji/benji-contracts/",
+    "basis": "The fund aims to keep a $1.00 share price."
+   },
+   "address_source": "https://digitalassets.franklintempleton.com/benji/benji-contracts/",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Fixed price. Income is paid as new tokens.",
+   "launch": "2024-10-11"
+  },
+  {
+   "id": "WTGXX",
+   "name": "WisdomTree Treasury Money Market Digital Fund",
+   "issuer": "WisdomTree",
+   "platform": "WisdomTree",
+   "category": "treasury",
+   "group": "other",
+   "contract": "0x870FD36B3bf7f5abeEEa2C8D4abdF1dc4E33109d",
+   "symbol": "WTGXX",
+   "decimals": 18,
+   "price": {
+    "method": "fixed_usd",
+    "value": 1.0,
+    "source": "https://www.wisdomtree.com/onchain/tokenized-funds/wtgxx",
+    "basis": "WisdomTree published a NAV of $1.000 on 2026-12-21."
+   },
+   "address_source": "https://www.wisdomtree.com/onchain/tokenized-funds/wtgxx",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Fixed price.",
+   "launch": "2025-03-20"
+  },
+  {
+   "id": "JTRSY",
+   "name": "Janus Henderson Anemoy Treasury Fund",
+   "issuer": "Janus Henderson / Anemoy",
+   "platform": "Centrifuge",
+   "category": "treasury",
+   "group": "anemoy",
+   "contract": "0xa5d465251fbcc907f5dd6bb2145488dfc6a2627b",
+   "symbol": "JTRSY",
+   "decimals": 6,
+   "price": {
+    "method": "centrifuge_vault",
+    "vault": "0xfe6920eb6c421f1179ca8c8d4170530cdbdfd77a",
+    "share_unit": "1000000",
+    "source": "https://developer.centrifuge.io/developer/protocol/deployments/",
+    "basis": "convertToAssets() on the official Centrifuge USDC vault. USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://developer.centrifuge.io/developer/protocol/deployments/",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Rising NAV.",
+   "launch": "2026-07-17"
+  },
+  {
+   "id": "JAAA",
+   "name": "Janus Henderson Anemoy AAA CLO Fund",
+   "issuer": "Janus Henderson / Anemoy",
+   "platform": "Centrifuge",
+   "category": "credit",
+   "group": "anemoy",
+   "contract": "0x58f93d6b1ef2f44ec379cb975657c132cbed3b6b",
+   "symbol": "JAAA",
+   "decimals": 6,
+   "price": {
+    "method": "centrifuge_vault",
+    "vault": "0x1121f4e21ed8b9bc1bb9a2952cdd8639ac897784",
+    "share_unit": "1000000",
+    "source": "https://developer.centrifuge.io/developer/protocol/deployments/",
+    "basis": "convertToAssets() on the official Centrifuge USDC vault. USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://developer.centrifuge.io/developer/protocol/deployments/",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Rising NAV.",
+   "launch": "2025-08-29"
+  },
+  {
+   "id": "HYB",
+   "name": "New York Life High Yield Bond token",
+   "issuer": "New York Life / Anemoy",
+   "platform": "Centrifuge",
+   "category": "credit",
+   "group": "anemoy",
+   "contract": "0x4827c7ecce4f07adfe44a97165f06a199e7d2505",
+   "symbol": "HYB",
+   "decimals": 18,
+   "price": {
+    "method": "centrifuge_vault",
+    "vault": "0x9084106dfa2eaacce1611df04ab81f1c8398da1b",
+    "share_unit": "1000000000000000000",
+    "source": "https://developer.centrifuge.io/developer/protocol/deployments/",
+    "basis": "convertToAssets() on the official Centrifuge USDC vault. USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://developer.centrifuge.io/developer/protocol/deployments/",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Floating NAV.",
+   "launch": "2026-07-17"
+  },
+  {
+   "id": "HINC",
+   "name": "Neuberger Securitize High Income Tokenized Fund",
+   "issuer": "Neuberger",
+   "platform": "Securitize",
+   "category": "credit",
+   "group": "other",
+   "contract": "0xf5fA39A16449B1ee07AA52Ae79C6b00567c59f83",
+   "symbol": "HINC",
+   "decimals": 6,
+   "price": {
+    "method": "chainlink",
+    "feed": "0x526aD3cb43a49C7cfD229708b11456d7C9c6D9eA",
+    "feed_decimals": 8,
+    "source": "https://data.chain.link/",
+    "basis": "Chainlink HINC NAV feed on Avalanche."
+   },
+   "address_source": "https://public-feed.securitize.io/asset-info?symbol=HINC",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Floating NAV.",
+   "classify": "securitize",
+   "redemption_wallets": [
+    "0xbb543C77436645C8b95B64eEc39E3C0d48D4842b"
+   ],
+   "launch": "2026-08-18"
+  },
+  {
+   "id": "SECZ",
+   "name": "Securitize Corp. tokenized shares",
+   "issuer": "Securitize Corp.",
+   "platform": "Securitize",
+   "category": "equity",
+   "group": "securitize",
+   "contract": "0x5954fF4099ac47C4d6D098A9216f3278BB8C9506",
+   "symbol": "SECZ",
+   "decimals": 6,
+   "price": {
+    "method": "yahoo_close",
+    "ticker": "SECZ",
+    "source": "https://finance.yahoo.com/quote/SECZ",
+    "basis": "Last NYSE close from Yahoo Finance, an unofficial source. The onchain token has no official price feed we could read without a key. Weekends and holidays carry the last close."
+   },
+   "address_source": "https://public-feed.securitize.io/asset-info?symbol=SECZ",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Share price moves with the NYSE listing.",
+   "classify": "securitize",
+   "redemption_wallets": [
+    "0xbb543C77436645C8b95B64eEc39E3C0d48D4842b"
+   ],
+   "launch": "2026-07-02"
+  },
+  {
+   "id": "XDFIS",
+   "name": "DFIS 90 Day Term Vault",
+   "issuer": "OpenTrade",
+   "platform": "OpenTrade",
+   "category": "vault",
+   "group": "opentrade",
+   "contract": "0x1f04e890063176e7b64be8884fcd26095c4d13fd",
+   "symbol": "XDFIS",
+   "decimals": 6,
+   "price": {
+    "method": "opentrade_rate",
+    "currency": "USD",
+    "source": "exchangeRate() on the vault contract",
+    "basis": "Issuer-set exchange rate read from the vault, checked against totalAssets(). USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://docs.opentrade.io/developers/contract-addresses",
+   "verification": "onchain_link",
+   "in_total": true,
+   "mechanics": "Exchange rate rises during a term and restarts with a new term.",
+   "note": "OpenTrade does not list this vault in its docs. It was created through factory 0x4D3b32Bb456A6E387682F6CD37FacefE9A219d0c, the same contract that created XMMF, which the docs do list. The strategy is known only from the vault name (Diversified Fixed Income Strategy).",
+   "launch": "2025-08-15"
+  },
+  {
+   "id": "XTRADEFLOW",
+   "name": "USDC TradeFlow CEMP 90 Day Vault 1",
+   "issuer": "OpenTrade",
+   "platform": "OpenTrade",
+   "category": "vault",
+   "group": "opentrade",
+   "contract": "0xd1f0cc4f765035903bb1fd43095853714aa4c290",
+   "symbol": "xTradeflowCEMP90-USDCAva-1",
+   "decimals": 6,
+   "price": {
+    "method": "opentrade_rate",
+    "currency": "USD",
+    "source": "exchangeRate() on the vault contract",
+    "basis": "Issuer-set exchange rate read from the vault, checked against totalAssets(). USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://docs.opentrade.io/developers/contract-addresses",
+   "verification": "onchain_link",
+   "in_total": true,
+   "mechanics": "Rising exchange rate.",
+   "note": "OpenTrade does not list this vault in its docs. It was created through factory 0x4D3b32Bb456A6E387682F6CD37FacefE9A219d0c, the same contract that created XMMF, which the docs do list. Sierra's docs describe it as trade finance notes (docs.sierra.money).",
+   "launch": "2026-05-05"
+  },
+  {
+   "id": "XUPL",
+   "name": "USDC PayFi Lending Vault",
+   "issuer": "OpenTrade",
+   "platform": "OpenTrade",
+   "category": "vault",
+   "group": "opentrade",
+   "contract": "0xad4388a3499b68f3b3178a527f3c695f393c4dc6",
+   "symbol": "XUPL",
+   "decimals": 6,
+   "price": {
+    "method": "opentrade_rate",
+    "currency": "USD",
+    "source": "exchangeRate() on the vault contract",
+    "basis": "Issuer-set exchange rate read from the vault, checked against totalAssets(). USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://docs.opentrade.io/developers/contract-addresses",
+   "verification": "onchain_link",
+   "in_total": true,
+   "mechanics": "Rising exchange rate.",
+   "note": "OpenTrade does not list this vault in its docs. It was created through factory 0x4D3b32Bb456A6E387682F6CD37FacefE9A219d0c, the same contract that created XMMF, which the docs do list. The strategy is known only from the vault name.",
+   "launch": "2025-11-20"
+  },
+  {
+   "id": "XPPV",
+   "name": "Prime Plus Vault",
+   "issuer": "OpenTrade",
+   "platform": "OpenTrade",
+   "category": "vault",
+   "group": "opentrade",
+   "contract": "0xb031add794d2f04f7d3b10453cc5441ccf44ba73",
+   "symbol": "xPPV",
+   "decimals": 6,
+   "price": {
+    "method": "opentrade_rate",
+    "currency": "USD",
+    "source": "exchangeRate() on the vault contract",
+    "basis": "Issuer-set exchange rate read from the vault, checked against totalAssets(). USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://docs.opentrade.io/developers/contract-addresses",
+   "verification": "onchain_link",
+   "in_total": true,
+   "mechanics": "Rising exchange rate.",
+   "note": "OpenTrade does not list this vault in its docs. It was created through factory 0x4D3b32Bb456A6E387682F6CD37FacefE9A219d0c, the same contract that created XMMF, which the docs do list. Sierra's docs describe it as a portfolio of money market funds and ETFs.",
+   "launch": "2026-03-16"
+  },
+  {
+   "id": "XEPCA",
+   "name": "EURC Private Credit 90 Day Term 1",
+   "issuer": "OpenTrade",
+   "platform": "OpenTrade",
+   "category": "vault",
+   "group": "opentrade",
+   "contract": "0x8aa23d16f1bb8fc88e8ff00f9089f50995f0f3f0",
+   "symbol": "xEPCA",
+   "decimals": 6,
+   "price": {
+    "method": "opentrade_rate",
+    "currency": "EUR",
+    "source": "exchangeRate() on the vault contract",
+    "basis": "Issuer-set exchange rate read from the vault, checked against totalAssets(). EURC counted at 1 EUR and converted with Chainlink EUR/USD on Avalanche."
+   },
+   "address_source": "https://docs.opentrade.io/developers/contract-addresses",
+   "verification": "onchain_link",
+   "in_total": true,
+   "mechanics": "Rising exchange rate, in euro.",
+   "note": "OpenTrade does not list this vault in its docs. It was created through factory 0x4D3b32Bb456A6E387682F6CD37FacefE9A219d0c, the same contract that created XMMF, which the docs do list. The strategy is known only from the vault name.",
+   "launch": "2026-01-30"
+  },
+  {
+   "id": "XEMMF",
+   "name": "EURC Money Market Fund V5 Vault",
+   "issuer": "OpenTrade",
+   "platform": "OpenTrade",
+   "category": "vault",
+   "group": "opentrade",
+   "contract": "0x3f7a21a2550fbe70aacbc284ab0106fd0cf744b8",
+   "symbol": "XEMMF",
+   "decimals": 6,
+   "price": {
+    "method": "opentrade_rate",
+    "currency": "EUR",
+    "source": "exchangeRate() on the vault contract",
+    "basis": "Issuer-set exchange rate read from the vault, checked against totalAssets(). EURC counted at 1 EUR and converted with Chainlink EUR/USD on Avalanche."
+   },
+   "address_source": "https://docs.opentrade.io/developers/contract-addresses",
+   "verification": "onchain_link",
+   "in_total": true,
+   "mechanics": "Rising exchange rate, in euro.",
+   "note": "OpenTrade does not list this vault in its docs. It was created through factory 0x4D3b32Bb456A6E387682F6CD37FacefE9A219d0c, the same contract that created XMMF, which the docs do list. The strategy is known only from the vault name.",
+   "launch": "2026-12-17"
+  },
+  {
+   "id": "XTBT",
+   "name": "Flexible Term USDC Vault AVAX",
+   "issuer": "OpenTrade",
+   "platform": "OpenTrade",
+   "category": "vault",
+   "group": "opentrade",
+   "contract": "0xad6605f4987031fd2d6d6816be53eb7c5b764bf7",
+   "symbol": "XTBT",
+   "decimals": 6,
+   "price": {
+    "method": "opentrade_rate",
+    "currency": "USD",
+    "source": "exchangeRate() on the vault contract",
+    "basis": "Issuer-set exchange rate read from the vault, checked against totalAssets(). USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://docs.opentrade.io/developers/contract-addresses",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Rising exchange rate.",
+   "launch": "2024-09-03"
+  },
+  {
+   "id": "XMMF",
+   "name": "USDC Money Market Fund (Fidelity) V5 Vault",
+   "issuer": "OpenTrade",
+   "platform": "OpenTrade",
+   "category": "vault",
+   "group": "opentrade",
+   "contract": "0x09ca60ca323a6313ae144778c3ebdfccfbb5e5d2",
+   "symbol": "XMMF",
+   "decimals": 6,
+   "price": {
+    "method": "opentrade_rate",
+    "currency": "USD",
+    "source": "exchangeRate() on the vault contract",
+    "basis": "Issuer-set exchange rate read from the vault, checked against totalAssets(). USDC counted at $1 (Chainlink USDC/USD checked every run)."
+   },
+   "address_source": "https://docs.opentrade.io/developers/contract-addresses",
+   "verification": "issuer",
+   "in_total": true,
+   "mechanics": "Rising exchange rate.",
+   "launch": "2025-04-14"
+  },
+  {
+   "id": "ACRED",
+   "name": "Apollo Diversified Credit Securitize Fund",
+   "issuer": "Apollo",
+   "platform": "Securitize",
+   "category": "credit",
+   "group": "other",
+   "contract": "0x7C64925002BFA705834B118a923E9911BeE32875",
+   "symbol": "ACRED",
+   "decimals": 6,
+   "price": {
+    "method": "none",
+    "basis": "No free NAV source we could read. Shown in tokens only."
+   },
+   "address_source": "https://public-feed.securitize.io/asset-info?symbol=ACRED",
+   "verification": "issuer",
+   "in_total": false,
+   "mechanics": "Floating NAV.",
+   "classify": "securitize",
+   "redemption_wallets": [
+    "0xbb543C77436645C8b95B64eEc39E3C0d48D4842b"
+   ],
+   "launch": "2025-01-30"
+  },
+  {
+   "id": "AZX1",
+   "name": "Bridgetower AZX",
+   "issuer": "Bridgetower",
+   "platform": "Bridgetower",
+   "category": "commodity",
+   "group": "other",
+   "contract": "0x3A72f3B5A6FA1CDF30F3820c58987C25BC947698",
+   "symbol": "AZX1",
+   "decimals": 18,
+   "price": {
+    "method": "none",
+    "basis": "Only the issuer's offering price ($105.33) exists. It is not a market price or an audited NAV, so no USD value is shown."
+   },
+   "address_source": "https://domxbridgetower.com/offerings/azx",
+   "verification": "issuer",
+   "in_total": false,
+   "mechanics": "Fixed supply of 105,000,000 tokens.",
+   "launch": "2026-02-18"
+  },
+  {
+   "id": "CETES",
+   "name": "Mexican Treasury bills",
+   "issuer": "Etherfuse",
+   "platform": "Etherfuse",
+   "category": "sovereign",
+   "group": "other",
+   "contract": "0xA51e029a76C58e102360836193481d41363a8352",
+   "symbol": "CETES",
+   "decimals": 6,
+   "price": {
+    "method": "none",
+    "basis": "The issuer quotes the price in local currency and the amounts are under $25. Shown in tokens only."
+   },
+   "address_source": "https://api.etherfuse.com/lookup/stablebonds",
+   "verification": "issuer",
+   "in_total": false,
+   "mechanics": "Rising price.",
+   "launch": "2026-09-28"
+  },
+  {
+   "id": "TESOURO",
+   "name": "Brazilian Treasury bonds",
+   "issuer": "Etherfuse",
+   "platform": "Etherfuse",
+   "category": "sovereign",
+   "group": "other",
+   "contract": "0xacD04cac3D7A63b01B74fCDa465C95ca8AaAF0DC",
+   "symbol": "TESOURO",
+   "decimals": 6,
+   "price": {
+    "method": "none",
+    "basis": "The issuer quotes the price in local currency and the amounts are under $25. Shown in tokens only."
+   },
+   "address_source": "https://api.etherfuse.com/lookup/stablebonds",
+   "verification": "issuer",
+   "in_total": false,
+   "mechanics": "Rising price.",
+   "launch": "2026-09-28"
+  },
+  {
+   "id": "USTRY",
+   "name": "US Treasury bills",
+   "issuer": "Etherfuse",
+   "platform": "Etherfuse",
+   "category": "sovereign",
+   "group": "other",
+   "contract": "0xC3A45822249037485205D6abC1AC2AdC154142B2",
+   "symbol": "USTRY",
+   "decimals": 6,
+   "price": {
+    "method": "none",
+    "basis": "The issuer quotes the price in local currency and the amounts are under $25. Shown in tokens only."
+   },
+   "address_source": "https://api.etherfuse.com/lookup/stablebonds",
+   "verification": "issuer",
+   "in_total": false,
+   "mechanics": "Rising price.",
+   "launch": "2026-09-28"
+  },
+  {
+   "id": "GILTS",
+   "name": "UK gilts",
+   "issuer": "Etherfuse",
+   "platform": "Etherfuse",
+   "category": "sovereign",
+   "group": "other",
+   "contract": "0xf6aC36B8deE4A4f9E0862D34691694dbEc81F193",
+   "symbol": "GILTS",
+   "decimals": 6,
+   "price": {
+    "method": "none",
+    "basis": "The issuer quotes the price in local currency and the amounts are under $25. Shown in tokens only."
+   },
+   "address_source": "https://api.etherfuse.com/lookup/stablebonds",
+   "verification": "issuer",
+   "in_total": false,
+   "mechanics": "Rising price.",
+   "launch": "2026-09-28"
+  },
+  {
+   "id": "EUROB",
+   "name": "Euro government bonds",
+   "issuer": "Etherfuse",
+   "platform": "Etherfuse",
+   "category": "sovereign",
+   "group": "other",
+   "contract": "0xD4765E200717dD45A7753C73B027C6eB186183a9",
+   "symbol": "EUROB",
+   "decimals": 6,
+   "price": {
+    "method": "none",
+    "basis": "The issuer quotes the price in local currency and the amounts are under $25. Shown in tokens only."
+   },
+   "address_source": "https://api.etherfuse.com/lookup/stablebonds",
+   "verification": "issuer",
+   "in_total": false,
+   "mechanics": "Rising price.",
+   "launch": "2026-09-28"
+  },
+  {
+   "id": "KTB",
+   "name": "Korean Treasury bonds",
+   "issuer": "Etherfuse",
+   "platform": "Etherfuse",
+   "category": "sovereign",
+   "group": "other",
+   "contract": "0x51f27fe0C344147ce411c513E13c7c2955bC7C63",
+   "symbol": "KTB",
+   "decimals": 6,
+   "price": {
+    "method": "none",
+    "basis": "The issuer quotes the price in local currency and the amounts are under $25. Shown in tokens only."
+   },
+   "address_source": "https://api.etherfuse.com/lookup/stablebonds",
+   "verification": "issuer",
+   "in_total": false,
+   "mechanics": "Rising price.",
+   "launch": "2026-09-28"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "AZX1 (Bridgetower)",
+   "contract": "0x3A72f3B5A6FA1CDF30F3820c58987C25BC947698",
+   "reason": "The address is official but the value is not verifiable: it rests on the issuer's own offering price. Tracked in tokens, outside every USD total.",
+   "source": "https://domxbridgetower.com/offerings/azx",
+   "rwa_xyz_value_usd": 335545208
+  },
+  {
+   "name": "XDFIS-DeFi-2 (OpenTrade)",
+   "contract": "0xc0fd0afa73b35544cea520138cfdfa723bead848",
+   "reason": "Mixes fixed income with actively managed DeFi strategies, in proportions that are not published.",
+   "source": "https://app.rwa.xyz/assets/XDFIS-DeFi-2",
+   "rwa_xyz_value_usd": 23222652
+  },
+  {
+   "name": "xSLP (OpenTrade)",
+   "contract": "0x91f9f243bfc5fae734d862531f05fb7f171c17ed",
+   "reason": "A DeFi strategy that holds SIERRA tokens and liquidity positions, not a real-world asset.",
+   "source": "https://docs.opentrade.io/stablecoin-yield-vaults/stablecoin-yield-vaults/sierra-lp-strategy-vault",
+   "rwa_xyz_value_usd": 20381857
+  },
+  {
+   "name": "XUSDC-LIQ-1 and XEURC-LIQ-1 (OpenTrade)",
+   "contract": "0x740a928229b0c54bf6a24ce335d08e30a6381faa",
+   "reason": "Liquidity vaults with a constant exchange rate and no published real-world backing.",
+   "source": "https://docs.opentrade.io/developers/contract-addresses",
+   "rwa_xyz_value_usd": 10349691
+  },
+  {
+   "name": "xMorphoGPUSDC-Base (OpenTrade)",
+   "contract": "0x3458f1cab06cdf7c9323d8fffb04093f9d8380b6",
+   "reason": "A DeFi lending position, not a real-world asset.",
+   "source": "https://docs.opentrade.io/developers/contract-addresses",
+   "rwa_xyz_value_usd": 154608
+  },
+  {
+   "name": "SIERRA",
+   "contract": "0x6E6080e15f8C0010d333D8CAeEaD29292ADb78f7",
+   "reason": "Its Avalanche reserves are OpenTrade vault tokens that are already counted here.",
+   "source": "https://docs.sierra.money/building-with-sierra/blockchain-addresses",
+   "rwa_xyz_value_usd": 5050413
+  },
+  {
+   "name": "deJAAA, deJTRSY, sBUIDL, sACRED",
+   "contract": null,
+   "reason": "Wrappers of tokens that are already counted.",
+   "source": "https://developer.centrifuge.io/developer/protocol/deployments/",
+   "rwa_xyz_value_usd": null
+  },
+  {
+   "name": "GACLO-1 (Galaxy)",
+   "contract": null,
+   "reason": "No contract address found in an official source.",
+   "source": "https://build.avax.network/integrations/galaxy",
+   "rwa_xyz_value_usd": 17943722
+  },
+  {
+   "name": "AoABTd (Asseto)",
+   "contract": null,
+   "reason": "Asseto's docs do not give an Avalanche address.",
+   "source": "https://asseto.gitbook.io/asseto",
+   "rwa_xyz_value_usd": 15041322
+  },
+  {
+   "name": "Republic Note (NOTE)",
+   "contract": "0x7c6a937943F135283A2561938DE2200994a8f7a7",
+   "reason": "Official address, but published prices disagree and none is reliable.",
+   "source": "https://republic.com/help/how-can-i-protect-myself-against-scams-5",
+   "rwa_xyz_value_usd": 9920012
+  },
+  {
+   "name": "SKHC, PARAVII",
+   "contract": null,
+   "reason": "Not listed for Avalanche in the official Securitize feed.",
+   "source": "https://public-feed.securitize.io/asset-info?symbol=SKHC",
+   "rwa_xyz_value_usd": 12957399
+  },
+  {
+   "name": "nOPAL, VOLTx, TFND",
+   "contract": null,
+   "reason": "No contract address found in an official source.",
+   "source": null,
+   "rwa_xyz_value_usd": 11459585
+  },
+  {
+   "name": "Stablecoins (USDC, USDT, USAT, FRNT, avUSD and similar)",
+   "contract": null,
+   "reason": "Not counted as real-world assets here.",
+   "source": null,
+   "rwa_xyz_value_usd": null
+  },
+  {
+   "name": "Assets on Avalanche L1s (for example Progmat)",
+   "contract": null,
+   "reason": "This page covers the C-Chain only.",
+   "source": null,
+   "rwa_xyz_value_usd": null
+  }
+ ],
+ "reference": {
+  "date": "2026-12-22",
+  "source": "https://app.rwa.xyz/networks/avalanche-c-chain",
+  "how": "Read by hand. The site is not scraped or polled.",
+  "distributed_total_usd": 1199600000,
+  "distributed_total_note": "Sum of the listed distributed assets, shown on the site as $1.20B.",
+  "matched_usd": {
+   "BUIDL": 319609351,
+   "JAAA": 265438056,
+   "SECZ": 83396429,
+   "XDFIS": 36659603,
+   "XUPL": 10988218,
+   "XPPV": 7312798,
+   "XEPCA": 2919505,
+   "HINC": 2150703,
+   "BENJI": 2127860,
+   "WTGXX": 767633,
+   "VBILL": 711756,
+   "XTBT": 568873,
+   "XMMF": 97540
+  },
+  "azx1_usd": 335545208
+ }
+}
