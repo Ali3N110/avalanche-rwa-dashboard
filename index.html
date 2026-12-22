@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verified Tokenized Funds, Credit and Stocks on Avalanche: Issuance, Burns and Holders</title>
+<meta name="description" content="Daily data for tokenized funds, credit and stocks on the Avalanche C-Chain, limited to contracts with an official source. Net issuance, price effect, holder concentration and onchain use, checked every day.">
+<meta name="theme-color" content="#0e0d10">
+<link rel="canonical" href="https://ali3n110.github.io/avalanche-rwa-dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Verified Tokenized Funds, Credit and Stocks on Avalanche">
+<meta property="og:description" content="Issuance, burns, price effect and holders. Daily, UTC, every supply checked two ways.">
+<meta property="og:url" content="https://ali3n110.github.io/avalanche-rwa-dashboard/">
+<meta property="og:image" content="https://ali3n110.github.io/avalanche-rwa-dashboard/assets/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@0x_Ali3N">
+<meta name="twitter:title" content="Verified Tokenized Funds, Credit and Stocks on Avalanche">
+<meta name="twitter:description" content="Issuance, burns, price effect and holders. Daily, UTC, every supply checked two ways.">
+<meta name="twitter:image" content="https://ali3n110.github.io/avalanche-rwa-dashboard/assets/og.png?v=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="data/kpis.json" as="fetch" crossorigin>
+<link rel="preload" href="data/meta.json" as="fetch" crossorigin>
+<link rel="preload" href="data/findings.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/uPlot.min.css" media="print" onload="this.media='all'">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#overview" aria-label="Tokenized assets on Avalanche, back to top">
+      <img src="assets/favicon.svg" width="24" height="24" alt="">
+      <span>Tokenized Assets on Avalanche</span>
+    </a>
+    <div class="status">
+      <span id="health" class="pill" role="status">Loading data</span>
+      <span class="updated">Data through <time id="through">...</time> UTC</span>
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch to light theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="wrap nav" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#change">Flows and price</a><a href="#size">Market size</a><a href="#issuance">Mints and burns</a><a href="#buidl">BUIDL</a><a href="#concentration">Concentration</a><a href="#assets">Assets</a><a href="#usage">Onchain use</a><a href="#new">New</a><a href="#method">Methodology</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section id="overview" aria-labelledby="h-overview">
+    <h1 id="h-overview">Verified tokenized funds, credit and stocks on Avalanche</h1>
+    <p class="lede">Is the market growing, and how much of it rests on a few funds and a few holders? C-Chain only. <span id="coverage"></span></p>
+    <div id="findings" class="findings" aria-live="polite"></div>
+    <div id="kpis" class="kpis"></div>
+  </section>
+
+  <div class="controls" role="group" aria-label="Chart controls">
+    <div class="seg" role="radiogroup" aria-label="Time range" id="range">
+      <button type="button" role="radio" data-v="7">7D</button><button type="button" role="radio" data-v="30">30D</button><button type="button" role="radio" data-v="90">90D</button><button type="button" role="radio" data-v="365">1Y</button><button type="button" role="radio" data-v="0">All</button>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Grain" id="grain">
+      <button type="button" role="radio" data-v="d">Daily</button><button type="button" role="radio" data-v="w">Weekly</button><button type="button" role="radio" data-v="m">Monthly</button>
+    </div>
+    <label class="pick">Category <select id="cat"><option value="all">All</option><option value="treasury">Treasuries and money market</option><option value="credit">Credit funds</option><option value="vault">OpenTrade yield vaults</option><option value="equity">Equities</option></select></label>
+  </div>
+
+  <section id="change" class="sec" data-files="market" aria-labelledby="h-change">
+    <h2 id="h-change">Flows and price <a class="anchor" href="#change" aria-label="Link to Flows and price">#</a></h2>
+    <div id="bridge"></div>
+    <div class="grid" style="--r:1;--n:1" data-charts="flow_price"></div>
+  </section>
+
+  <section id="size" class="sec" data-files="market" aria-labelledby="h-size">
+    <h2 id="h-size">Market size <a class="anchor" href="#size" aria-label="Link to Market size">#</a></h2>
+    <div class="grid" style="--r:1;--n:2" data-charts="value_cat,value_issuer"></div>
+  </section>
+
+  <section id="issuance" class="sec" data-files="market,events" aria-labelledby="h-issuance">
+    <h2 id="h-issuance">Mints and burns <a class="anchor" href="#issuance" aria-label="Link to Mints and burns">#</a></h2>
+    <p class="prose">A burn removes tokens from the C-Chain. It is called a redemption here only when the tokens went through the issuer's official redemption wallet. Other burns can be moves to another chain or fund operations.</p>
+    <div class="grid" style="--r:1;--n:1" data-charts="mint_burn"></div>
+    <div id="events-table" class="mt"></div>
+  </section>
+
+  <section id="buidl" class="sec" data-files="buidl,assets" aria-labelledby="h-buidl">
+    <h2 id="h-buidl">BlackRock BUIDL <a class="anchor" href="#buidl" aria-label="Link to BUIDL">#</a></h2>
+    <div class="grid" style="--r:2;--n:3" data-charts="buidl_flow,buidl_supply,buidl_top"></div>
+    <div id="buidl-holders" class="mt"></div>
+  </section>
+
+  <section id="concentration" class="sec" data-files="concentration,assets" aria-labelledby="h-concentration">
+    <h2 id="h-concentration">Concentration <a class="anchor" href="#concentration" aria-label="Link to Concentration">#</a></h2>
+    <p class="prose">Holder addresses are not investors. One custodian address can hold tokens for many clients, and one investor can use many addresses.</p>
+    <div class="grid" style="--r:1;--n:1" data-charts="asset_share"></div>
+    <div id="holder-table" class="mt"></div>
+  </section>
+
+  <section id="assets" class="sec" data-files="assets" aria-labelledby="h-assets">
+    <h2 id="h-assets">Assets <a class="anchor" href="#assets" aria-label="Link to Assets">#</a></h2>
+    <div id="asset-table"></div>
+  </section>
+
+  <section id="usage" class="sec" data-files="usage" aria-labelledby="h-usage">
+    <h2 id="h-usage">Onchain use <a class="anchor" href="#usage" aria-label="Link to Onchain use">#</a></h2>
+    <div class="grid" style="--r:1;--n:1" data-charts="transfers"></div>
+    <div id="usage-table" class="mt"></div>
+  </section>
+
+  <section id="new" class="sec" data-files="arrivals" aria-labelledby="h-new">
+    <h2 id="h-new">New in the last 90 days <a class="anchor" href="#new" aria-label="Link to New">#</a></h2>
+    <div id="new-table"></div>
+    <p class="prose">Aave RWA Hub on Avalanche: announced in September 2026. We found no evidence that it was live on 2026-12-22, so there is no data to show.</p>
+  </section>
+
+  <section id="method" class="sec" aria-labelledby="h-method">
+    <h2 id="h-method">Methodology and data health <a class="anchor" href="#method" aria-label="Link to Methodology">#</a></h2>
+    <div class="prose">
+      <p>A scheduled job reads the chain once a day, derives the series and runs the checks below. If a hard check fails, nothing is published and the page keeps the last data that passed.</p>
+      <ul>
+        <li><b>What is counted.</b> Tokenized funds, credit, yield vaults and stocks on the C-Chain whose contract address comes from the issuer, its docs or an official feed. Stablecoins, wrappers and assets on separate Avalanche L1s are not counted.</li>
+        <li><b>OpenTrade vaults.</b> Most are not listed in OpenTrade's docs. They are included because the same factory contract created them and a vault the docs do list. They are marked "onchain link".</li>
+        <li><b>Supply.</b> Read from each contract at the last block of every UTC day, and compared with all mints minus all burns since launch. The two must match to the last unit.</li>
+        <li><b>Flow and price.</b> Net issuance is the change in tokens at the previous day's price. The price effect is the tokens held at the end of the day times the price move. Funds with a fixed $1 price pay income as new tokens, so that income counts as issuance.</li>
+        <li><b>Coverage change.</b> The day an asset gets its first price, its value enters the total. That step is shown on its own and is never called issuance.</li>
+        <li><b>Prices.</b> No price means no USD value. An asset without a usable source is shown in tokens only.</li>
+        <li><b>Weekly and monthly views.</b> Complete ISO weeks and calendar months only. Flows are summed and levels use the last day.</li>
+        <li><b>Why public totals differ.</b> rwa.xyz showed about $1.20B on 2026-12-22, including about $336M of AZX1 at its issuer's offering price. Alea Research's $930M for 2026-12-14 has no category large enough to hold AZX1 at that value. Avalanche's "$1.5B" of 2026-12-08 names no data source, so it could not be rebuilt.</li>
+      </ul>
+    </div>
+    <div id="registry-table" class="mt"></div>
+    <div id="excluded-table" class="mt"></div>
+    <div id="checks" class="mt"></div>
+    <p class="prose">Code and data: <a href="https://github.com/Ali3N110/avalanche-rwa-dashboard">github.com/Ali3N110/avalanche-rwa-dashboard</a>. Built by <a href="https://x.com/0x_Ali3N">Ali3N</a>. Not affiliated with any issuer. Not financial advice.</p>
+  </section>
+</main>
+<footer class="wrap foot">Sources: Avalanche C-Chain public RPC, Routescan, Chainlink feeds on Avalanche, Centrifuge and OpenTrade contracts, Securitize public feed, Yahoo Finance (SECZ close). rwa.xyz is a manual reference only.</footer>
+<script src="assets/uPlot.iife.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
