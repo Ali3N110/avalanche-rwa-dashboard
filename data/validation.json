@@ -1,0 +1,585 @@
+{
+ "last_complete_day": "2026-12-21",
+ "summary": {
+  "pass": 94,
+  "warn": 0,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "id": "decimals",
+   "name": "Decimals read from every contract match the registry",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "symbols",
+   "name": "Symbol read from every contract matches the registry",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "supply_BUIDL",
+   "name": "BUIDL: totalSupply() equals mints minus burns, to the last unit, on all 778 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_BUIDL",
+   "name": "BUIDL: 6 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_BUIDL",
+   "name": "BUIDL: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2024-11-04"
+  },
+  {
+   "id": "supply_VBILL",
+   "name": "VBILL: totalSupply() equals mints minus burns, to the last unit, on all 588 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_VBILL",
+   "name": "VBILL: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_VBILL",
+   "name": "VBILL: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2025-05-13"
+  },
+  {
+   "id": "supply_BENJI",
+   "name": "BENJI: totalSupply() equals mints minus burns, to the last unit, on all 802 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_BENJI",
+   "name": "BENJI: 4 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_BENJI",
+   "name": "BENJI: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2024-10-11"
+  },
+  {
+   "id": "supply_WTGXX",
+   "name": "WTGXX: totalSupply() equals mints minus burns, to the last unit, on all 642 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_WTGXX",
+   "name": "WTGXX: 7 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_WTGXX",
+   "name": "WTGXX: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2025-03-20"
+  },
+  {
+   "id": "supply_JTRSY",
+   "name": "JTRSY: totalSupply() equals mints minus burns, to the last unit, on all 158 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_JTRSY",
+   "name": "JTRSY: 2 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_JTRSY",
+   "name": "JTRSY: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-07-17"
+  },
+  {
+   "id": "supply_JAAA",
+   "name": "JAAA: totalSupply() equals mints minus burns, to the last unit, on all 480 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_JAAA",
+   "name": "JAAA: 3 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_JAAA",
+   "name": "JAAA: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2025-08-29"
+  },
+  {
+   "id": "supply_HYB",
+   "name": "HYB: totalSupply() equals mints minus burns, to the last unit, on all 158 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_HYB",
+   "name": "HYB: 0 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_HYB",
+   "name": "HYB: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-07-17"
+  },
+  {
+   "id": "supply_HINC",
+   "name": "HINC: totalSupply() equals mints minus burns, to the last unit, on all 126 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_HINC",
+   "name": "HINC: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_HINC",
+   "name": "HINC: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-08-18"
+  },
+  {
+   "id": "supply_SECZ",
+   "name": "SECZ: totalSupply() equals mints minus burns, to the last unit, on all 173 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_SECZ",
+   "name": "SECZ: 19 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_SECZ",
+   "name": "SECZ: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-07-02"
+  },
+  {
+   "id": "supply_XDFIS",
+   "name": "XDFIS: totalSupply() equals mints minus burns, to the last unit, on all 494 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_XDFIS",
+   "name": "XDFIS: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_XDFIS",
+   "name": "XDFIS: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2025-08-15"
+  },
+  {
+   "id": "supply_XTRADEFLOW",
+   "name": "xTradeflowCEMP90-USDCAva-1: totalSupply() equals mints minus burns, to the last unit, on all 231 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_XTRADEFLOW",
+   "name": "xTradeflowCEMP90-USDCAva-1: 3 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_XTRADEFLOW",
+   "name": "xTradeflowCEMP90-USDCAva-1: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-05-05"
+  },
+  {
+   "id": "supply_XUPL",
+   "name": "XUPL: totalSupply() equals mints minus burns, to the last unit, on all 397 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_XUPL",
+   "name": "XUPL: 2 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_XUPL",
+   "name": "XUPL: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2025-11-20"
+  },
+  {
+   "id": "supply_XPPV",
+   "name": "xPPV: totalSupply() equals mints minus burns, to the last unit, on all 281 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_XPPV",
+   "name": "xPPV: 12 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_XPPV",
+   "name": "xPPV: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-03-16"
+  },
+  {
+   "id": "supply_XEPCA",
+   "name": "xEPCA: totalSupply() equals mints minus burns, to the last unit, on all 326 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_XEPCA",
+   "name": "xEPCA: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_XEPCA",
+   "name": "xEPCA: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-01-30"
+  },
+  {
+   "id": "supply_XEMMF",
+   "name": "XEMMF: totalSupply() equals mints minus burns, to the last unit, on all 5 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_XEMMF",
+   "name": "XEMMF: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_XEMMF",
+   "name": "XEMMF: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-12-17"
+  },
+  {
+   "id": "supply_XTBT",
+   "name": "XTBT: totalSupply() equals mints minus burns, to the last unit, on all 840 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_XTBT",
+   "name": "XTBT: 11 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_XTBT",
+   "name": "XTBT: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2024-09-03"
+  },
+  {
+   "id": "supply_XMMF",
+   "name": "XMMF: totalSupply() equals mints minus burns, to the last unit, on all 617 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_XMMF",
+   "name": "XMMF: 20 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_XMMF",
+   "name": "XMMF: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2025-04-14"
+  },
+  {
+   "id": "supply_ACRED",
+   "name": "ACRED: totalSupply() equals mints minus burns, to the last unit, on all 691 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_ACRED",
+   "name": "ACRED: 5 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_ACRED",
+   "name": "ACRED: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2025-01-30"
+  },
+  {
+   "id": "supply_AZX1",
+   "name": "AZX1: totalSupply() equals mints minus burns, to the last unit, on all 307 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_AZX1",
+   "name": "AZX1: 41 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_AZX1",
+   "name": "AZX1: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-02-18"
+  },
+  {
+   "id": "supply_CETES",
+   "name": "CETES: totalSupply() equals mints minus burns, to the last unit, on all 85 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_CETES",
+   "name": "CETES: 4 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_CETES",
+   "name": "CETES: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-09-28"
+  },
+  {
+   "id": "supply_TESOURO",
+   "name": "TESOURO: totalSupply() equals mints minus burns, to the last unit, on all 85 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_TESOURO",
+   "name": "TESOURO: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_TESOURO",
+   "name": "TESOURO: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-09-28"
+  },
+  {
+   "id": "supply_USTRY",
+   "name": "USTRY: totalSupply() equals mints minus burns, to the last unit, on all 85 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_USTRY",
+   "name": "USTRY: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_USTRY",
+   "name": "USTRY: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-09-28"
+  },
+  {
+   "id": "supply_GILTS",
+   "name": "GILTS: totalSupply() equals mints minus burns, to the last unit, on all 85 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_GILTS",
+   "name": "GILTS: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_GILTS",
+   "name": "GILTS: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-09-28"
+  },
+  {
+   "id": "supply_EUROB",
+   "name": "EUROB: totalSupply() equals mints minus burns, to the last unit, on all 85 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_EUROB",
+   "name": "EUROB: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_EUROB",
+   "name": "EUROB: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-09-28"
+  },
+  {
+   "id": "supply_KTB",
+   "name": "KTB: totalSupply() equals mints minus burns, to the last unit, on all 85 days",
+   "status": "pass",
+   "detail": "diff=[] missing=[]"
+  },
+  {
+   "id": "holders_KTB",
+   "name": "KTB: 1 holder balances rebuilt from logs equal balanceOf(), and add up to supply",
+   "status": "pass",
+   "detail": "mismatch=[] negative=[]"
+  },
+  {
+   "id": "launch_KTB",
+   "name": "KTB: launch date in the registry equals the first transfer",
+   "status": "pass",
+   "detail": "first=2026-09-28"
+  },
+  {
+   "id": "close_revised_SECZ",
+   "name": "SECZ: past closes were not revised by the source",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "usdc_peg",
+   "name": "Chainlink USDC/USD is within 1% of $1 on every day (basis for counting USDC at $1)",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "fresh_USDCUSD",
+   "name": "Chainlink USDC/USD was updated within 4 days",
+   "status": "pass",
+   "detail": "0.4 days"
+  },
+  {
+   "id": "fresh_EURUSD",
+   "name": "Chainlink EUR/USD was updated within 4 days",
+   "status": "pass",
+   "detail": "0.3 days"
+  },
+  {
+   "id": "stale_prices",
+   "name": "Every counted asset has a price that is recent enough for its source",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "vault_assets",
+   "name": "OpenTrade vaults: exchangeRate() x supply equals totalAssets() within 0.1%",
+   "status": "pass",
+   "detail": "worst XTBT 0.0000%"
+  },
+  {
+   "id": "category_total",
+   "name": "Category totals add up to the overall total on every day",
+   "status": "pass",
+   "detail": "largest gap $0.0000"
+  },
+  {
+   "id": "issuer_total",
+   "name": "Issuer totals add up to the overall total on every day",
+   "status": "pass",
+   "detail": "largest gap $0.0000"
+  },
+  {
+   "id": "flow_identity",
+   "name": "Issuance, price change and coverage change add up to the change in value on every day",
+   "status": "pass",
+   "detail": "largest gap $0.0000"
+  },
+  {
+   "id": "mint_burn_flow",
+   "name": "Mints minus burns equals net issuance on every day",
+   "status": "pass",
+   "detail": "largest gap $0.0000"
+  },
+  {
+   "id": "missing_days",
+   "name": "No missing day from 2024-09-03 to 2026-12-21",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "total_value_nonneg",
+   "name": "total_value: no negative values",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "total_value_jumps",
+   "name": "total_value: day-over-day moves above 10x",
+   "status": "pass",
+   "detail": "0 total, recent=[], first=[]"
+  },
+  {
+   "id": "price_moves",
+   "name": "No fund price moved more than 2% in one day in the last 30 days (new vault terms excluded)",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "jaaa_llama",
+   "name": "JAAA value: contract supply x vault price vs DefiLlama's Grove adapter, last 30 days",
+   "status": "pass",
+   "days": 30,
+   "missing_days": 0,
+   "days_over_tolerance": 0,
+   "tolerance_pct": 1.0,
+   "max_diff_pct": 0.0,
+   "worst_day": {
+    "date": "2026-12-03",
+    "a": 264794751.05917904,
+    "b": 264794750
+   },
+   "mean_abs_diff_pct": 0.0,
+   "first_over": []
+  },
+  {
+   "id": "buidl_kinds",
+   "name": "BUIDL: mints and burns by type add up to the daily supply change",
+   "status": "pass",
+   "detail": "largest gap 0.000000"
+  },
+  {
+   "id": "buidl_payout_rate",
+   "name": "BUIDL: batch payouts of the last 30 days run at 1% to 8% a year (basis for the label 'likely income')",
+   "status": "pass",
+   "detail": "3.948"
+  }
+ ]
+}
