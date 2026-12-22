@@ -70,7 +70,7 @@ Every run writes `data/validation.json` and `data/health.json`. If a hard check 
 - OpenTrade: exchange rate times supply against `totalAssets()`.
 - USDC within 1% of $1 on every day.
 
-`scripts/verify_headlines.py` recomputes all KPIs with separate code: its own block search, single contract calls and a different Routescan endpoint. Add `--live` to compare with the public page.
+`scripts/verify_headlines.py` recomputes all KPIs with separate code: a different block index, single contract calls and a different Routescan endpoint. Add `--live` to compare with the public page.
 
 ## Limits
 

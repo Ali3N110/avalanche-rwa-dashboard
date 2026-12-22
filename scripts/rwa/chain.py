@@ -80,7 +80,7 @@ def block_ts(n):
 
 def update_boundaries(path, start, last_day, log=print):
     """{day: last block of that UTC day}. New days are found by interpolation on block timestamps, then proven."""
-    b = json.load(open(path)) if os.path.exists(path) else {}
+    b = _load(path) if os.path.exists(path) else {}
     miss = [d for d in S.day_range(start, last_day) if d not in b]
     if not miss:
         return b
@@ -109,6 +109,11 @@ def update_boundaries(path, start, last_day, log=print):
         log(f"  day {d} ends at block {lo}")
         _dump_lines(path, b)
     return b
+
+
+def _load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def _dump_lines(path, d):
@@ -142,9 +147,9 @@ for _k, _f in FEEDS.items():
     FEED_READS[f"{_k}.px_ts"] = (_f, SEL["latestRoundData"], 3)
 
 
-def update_state(path, assets, bounds, start, last_day, log=print, workers=8):
+def update_state(path, assets, bounds, start, last_day, log=print, workers=2):
     """Read every missing value. A value is None only when the contract call itself failed at that block."""
-    st = json.load(open(path)) if os.path.exists(path) else {}
+    st = _load(path) if os.path.exists(path) else {}
     jobs = []
     for d in S.day_range(start, last_day):
         row = st.setdefault(d, {})
@@ -163,11 +168,13 @@ def update_state(path, assets, bounds, start, last_day, log=print, workers=8):
                    for (k, (_, _, i)), r in zip(todo.items(), res)}
     done = 0
     with cf.ThreadPoolExecutor(workers) as ex:
-        for chunk in range(0, len(jobs), 30):
-            for d, vals in ex.map(one, jobs[chunk:chunk + 30]):
-                st[d].update({k: (str(v) if v is not None else None) for k, v in vals.items()})
-                done += 1
-            _dump_lines(path, st)
+        for chunk in range(0, len(jobs), 12):
+            try:
+                for d, vals in ex.map(one, jobs[chunk:chunk + 12]):
+                    st[d].update({k: (str(v) if v is not None else None) for k, v in vals.items()})
+                    done += 1
+            finally:                     # keep what was read, so the next run continues from here
+                _dump_lines(path, st)
             log(f"  state: {done}/{len(jobs)} days")
     return st
 
@@ -180,7 +187,7 @@ class Events:
         self.path, self.asset = path, asset
         self.to_block, self.rows, self.keys, self.methods, self.repaired = 0, [], set(), {}, []
         if os.path.exists(path):
-            j = json.load(open(path))
+            j = _load(path)
             self.to_block, self.methods, self.repaired = j["to_block"], j["methods"], j["repaired"]
             A = j["addresses"]
             for bl, ts, li, f, t, v, tx in j["events"]:

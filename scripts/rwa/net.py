@@ -10,7 +10,7 @@ import urllib.request
 UA = "Mozilla/5.0 (compatible; avalanche-rwa-dashboard; +https://github.com/Ali3N110/avalanche-rwa-dashboard)"
 RETRY_STATUS = {403, 408, 425, 429, 500, 502, 503, 504, 520, 522, 524}
 RPC = "https://api.avax.network/ext/bc/C/rpc"
-GAP = {"api.routescan.io": 0.26, "api.avax.network": 0.12}   # seconds between requests, per host
+GAP = {"api.routescan.io": 0.26, "api.avax.network": 0.35}   # seconds between requests, per host
 _lock, _next = threading.Lock(), {}
 
 
@@ -27,7 +27,13 @@ def _pace(url):
     time.sleep(max(0.0, at - time.time()))
 
 
-def http_json(url, body=None, tries=6, timeout=90, base_delay=1.5):
+def _cool(url, seconds):
+    host = urllib.parse.urlsplit(url).netloc
+    with _lock:
+        _next[host] = max(_next.get(host, 0.0), time.time() + seconds)
+
+
+def http_json(url, body=None, tries=10, timeout=90, base_delay=1.5):
     """GET (or POST when body is given) and parse JSON. Retries network errors and retryable statuses."""
     data = json.dumps(body).encode() if body is not None else None
     h = {"User-Agent": UA, "Accept": "application/json"}
@@ -41,11 +47,18 @@ def http_json(url, body=None, tries=6, timeout=90, base_delay=1.5):
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code}"
+            if e.code == 429:
+                ra = e.headers.get("Retry-After") or ""
+                wait = int(ra) if ra.isdigit() else 30
+                if wait > 120:           # a long block: stop asking at once, the next run continues from the cache
+                    raise FetchError(f"{url.split('?')[0]}: rate limited, retry after {wait} s") from None
+                _cool(url, wait)         # the whole host cools down, not only this thread
+                continue
             if e.code not in RETRY_STATUS:
                 break
         except Exception as e:  # noqa: BLE001 (network, timeout, bad JSON)
             last = f"{type(e).__name__}: {e}"
-        time.sleep(base_delay * (2 ** attempt) + random.random())
+        time.sleep(min(30, base_delay * (2 ** attempt)) + random.random())
     raise FetchError(f"{url.split('?')[0]}: {last}")
 
 

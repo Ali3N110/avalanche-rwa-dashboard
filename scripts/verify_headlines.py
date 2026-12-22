@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recompute every KPI by a second code path and compare with the published kpis.json.
 
-Shares no code with scripts/rwa. It finds the block of each day end by plain bisection, reads every contract with
+Shares no code with scripts/rwa. It finds the block of each day end with Routescan's time index, reads every contract with
 single eth_call requests (the pipeline uses Multicall3), and rebuilds balances, mints, burns and transfers from
 Routescan's token transfer list (the pipeline uses raw event logs).
 
@@ -11,8 +11,8 @@ import concurrent.futures as cf
 import json
 import os
 import sys
+import threading
 import time
-import urllib.error
 import urllib.request
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -26,15 +26,22 @@ EURUSD = "0x192f2DBA961Bb0277520C082d6bfa87D5961333E"
 HDR = {"User-Agent": "Mozilla/5.0 (rwa-dashboard-verify)", "Content-Type": "application/json", "Accept": "application/json"}
 
 
+_lock, _at = threading.Lock(), [0.0]
+
+
 def get(url, body=None, tries=7):
     for i in range(tries):
+        with _lock:                               # at most three requests a second, all threads together
+            _at[0] = max(time.time(), _at[0] + 0.35)
+            wait = _at[0] - time.time()
+        time.sleep(max(0, wait))
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=HDR), timeout=90) as r:
                 return json.loads(r.read())
         except Exception:  # noqa: BLE001
             if i == tries - 1:
                 raise
-            time.sleep(2 * (i + 1))
+            time.sleep(4 * (i + 1))
 
 
 def rpc(method, params):
@@ -56,17 +63,20 @@ def published(name):
 
 
 def end_block(d):
-    """Last block of UTC day d."""
+    """Last block of UTC day d: found by Routescan's time index, proven with two block timestamps on the RPC node."""
     ts = int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp()) + 86400
-    hi = int(rpc("eth_blockNumber", []), 16)
-    lo = hi - 12_000_000
-    while hi - lo > 1:
-        mid = (lo + hi) // 2
-        if int(rpc("eth_getBlockByNumber", [hex(mid), False])["timestamp"], 16) < ts:
-            lo = mid
-        else:
-            hi = mid
-    return lo
+    for i in range(5):
+        r = get(f"{RS}?module=block&action=getblocknobytime&timestamp={ts - 1}&closest=before").get("result")
+        if str(r).isdigit():
+            break
+        time.sleep(2 * (i + 1))
+    n = int(r)
+    t = lambda k: int(rpc("eth_getBlockByNumber", [hex(k), False])["timestamp"], 16)  # noqa: E731
+    while t(n) >= ts:
+        n -= 1
+    while t(n + 1) < ts:
+        n += 1
+    return n
 
 
 def read(to, data, block, slot=0):
@@ -116,7 +126,7 @@ def main():
     last = date.fromisoformat(meta["last_complete_day"])
     A = [a for a in reg["assets"] if a["in_total"]]
     want = [last, last - timedelta(7), last - timedelta(30)]
-    pool = cf.ThreadPoolExecutor(6)
+    pool = cf.ThreadPoolExecutor(2)
     blocks = dict(zip(want, pool.map(end_block, want)))
     y = get("https://query1.finance.yahoo.com/v8/finance/chart/SECZ?range=1y&interval=1d")["chart"]["result"][0]
     closes = {datetime.fromtimestamp(t, timezone.utc).date().isoformat(): c for t, c in zip(y["timestamp"], y["indicators"]["quote"][0]["close"]) if c}

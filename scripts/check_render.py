@@ -92,7 +92,7 @@ def main():
     try:
         def view(v):
             return v[0], dump(browser, f"http://127.0.0.1:{port}/?render=all&{v[1]}")
-        with concurrent.futures.ThreadPoolExecutor(3) as ex:
+        with concurrent.futures.ThreadPoolExecutor(2) as ex:
             pages = list(ex.map(view, VIEWS))
         for v, (name, dom) in zip(VIEWS, pages):
             ok, msg = judge(name, dom)
