@@ -33,8 +33,8 @@ _lock, _at = threading.Lock(), [0.0]
 
 def get(url, body=None, tries=7):
     for i in range(tries):
-        with _lock:                               # at most three requests a second, all threads together
-            _at[0] = max(time.time(), _at[0] + 0.35)
+        with _lock:                               # all threads together: one request in 0.35 s, one in 0.8 s for the RPC node
+            _at[0] = max(time.time(), _at[0] + (0.8 if url == RPC else 0.35))
             wait = _at[0] - time.time()
         time.sleep(max(0, wait))
         try:
