@@ -1,5 +1,5 @@
 {
- "last_complete_day": "2026-12-24",
+ "last_complete_day": "2026-12-25",
  "summary": {
   "pass": 94,
   "warn": 0,
@@ -20,7 +20,7 @@
   },
   {
    "id": "supply_BUIDL",
-   "name": "BUIDL: totalSupply() equals mints minus burns, to the last unit, on all 781 days",
+   "name": "BUIDL: totalSupply() equals mints minus burns, to the last unit, on all 782 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -38,7 +38,7 @@
   },
   {
    "id": "supply_VBILL",
-   "name": "VBILL: totalSupply() equals mints minus burns, to the last unit, on all 591 days",
+   "name": "VBILL: totalSupply() equals mints minus burns, to the last unit, on all 592 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -56,7 +56,7 @@
   },
   {
    "id": "supply_BENJI",
-   "name": "BENJI: totalSupply() equals mints minus burns, to the last unit, on all 805 days",
+   "name": "BENJI: totalSupply() equals mints minus burns, to the last unit, on all 806 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -74,7 +74,7 @@
   },
   {
    "id": "supply_WTGXX",
-   "name": "WTGXX: totalSupply() equals mints minus burns, to the last unit, on all 645 days",
+   "name": "WTGXX: totalSupply() equals mints minus burns, to the last unit, on all 646 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -92,7 +92,7 @@
   },
   {
    "id": "supply_JTRSY",
-   "name": "JTRSY: totalSupply() equals mints minus burns, to the last unit, on all 161 days",
+   "name": "JTRSY: totalSupply() equals mints minus burns, to the last unit, on all 162 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -110,7 +110,7 @@
   },
   {
    "id": "supply_JAAA",
-   "name": "JAAA: totalSupply() equals mints minus burns, to the last unit, on all 483 days",
+   "name": "JAAA: totalSupply() equals mints minus burns, to the last unit, on all 484 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -128,7 +128,7 @@
   },
   {
    "id": "supply_HYB",
-   "name": "HYB: totalSupply() equals mints minus burns, to the last unit, on all 161 days",
+   "name": "HYB: totalSupply() equals mints minus burns, to the last unit, on all 162 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -146,7 +146,7 @@
   },
   {
    "id": "supply_HINC",
-   "name": "HINC: totalSupply() equals mints minus burns, to the last unit, on all 129 days",
+   "name": "HINC: totalSupply() equals mints minus burns, to the last unit, on all 130 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -164,7 +164,7 @@
   },
   {
    "id": "supply_SECZ",
-   "name": "SECZ: totalSupply() equals mints minus burns, to the last unit, on all 176 days",
+   "name": "SECZ: totalSupply() equals mints minus burns, to the last unit, on all 177 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -182,7 +182,7 @@
   },
   {
    "id": "supply_XDFIS",
-   "name": "XDFIS: totalSupply() equals mints minus burns, to the last unit, on all 497 days",
+   "name": "XDFIS: totalSupply() equals mints minus burns, to the last unit, on all 498 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -200,7 +200,7 @@
   },
   {
    "id": "supply_XTRADEFLOW",
-   "name": "xTradeflowCEMP90-USDCAva-1: totalSupply() equals mints minus burns, to the last unit, on all 234 days",
+   "name": "xTradeflowCEMP90-USDCAva-1: totalSupply() equals mints minus burns, to the last unit, on all 235 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -218,7 +218,7 @@
   },
   {
    "id": "supply_XUPL",
-   "name": "XUPL: totalSupply() equals mints minus burns, to the last unit, on all 400 days",
+   "name": "XUPL: totalSupply() equals mints minus burns, to the last unit, on all 401 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -236,7 +236,7 @@
   },
   {
    "id": "supply_XPPV",
-   "name": "xPPV: totalSupply() equals mints minus burns, to the last unit, on all 284 days",
+   "name": "xPPV: totalSupply() equals mints minus burns, to the last unit, on all 285 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -254,7 +254,7 @@
   },
   {
    "id": "supply_XEPCA",
-   "name": "xEPCA: totalSupply() equals mints minus burns, to the last unit, on all 329 days",
+   "name": "xEPCA: totalSupply() equals mints minus burns, to the last unit, on all 330 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -272,7 +272,7 @@
   },
   {
    "id": "supply_XEMMF",
-   "name": "XEMMF: totalSupply() equals mints minus burns, to the last unit, on all 8 days",
+   "name": "XEMMF: totalSupply() equals mints minus burns, to the last unit, on all 9 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -290,7 +290,7 @@
   },
   {
    "id": "supply_XTBT",
-   "name": "XTBT: totalSupply() equals mints minus burns, to the last unit, on all 843 days",
+   "name": "XTBT: totalSupply() equals mints minus burns, to the last unit, on all 844 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -308,7 +308,7 @@
   },
   {
    "id": "supply_XMMF",
-   "name": "XMMF: totalSupply() equals mints minus burns, to the last unit, on all 620 days",
+   "name": "XMMF: totalSupply() equals mints minus burns, to the last unit, on all 621 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -326,7 +326,7 @@
   },
   {
    "id": "supply_ACRED",
-   "name": "ACRED: totalSupply() equals mints minus burns, to the last unit, on all 694 days",
+   "name": "ACRED: totalSupply() equals mints minus burns, to the last unit, on all 695 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -344,7 +344,7 @@
   },
   {
    "id": "supply_AZX1",
-   "name": "AZX1: totalSupply() equals mints minus burns, to the last unit, on all 310 days",
+   "name": "AZX1: totalSupply() equals mints minus burns, to the last unit, on all 311 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -362,7 +362,7 @@
   },
   {
    "id": "supply_CETES",
-   "name": "CETES: totalSupply() equals mints minus burns, to the last unit, on all 88 days",
+   "name": "CETES: totalSupply() equals mints minus burns, to the last unit, on all 89 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -380,7 +380,7 @@
   },
   {
    "id": "supply_TESOURO",
-   "name": "TESOURO: totalSupply() equals mints minus burns, to the last unit, on all 88 days",
+   "name": "TESOURO: totalSupply() equals mints minus burns, to the last unit, on all 89 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -398,7 +398,7 @@
   },
   {
    "id": "supply_USTRY",
-   "name": "USTRY: totalSupply() equals mints minus burns, to the last unit, on all 88 days",
+   "name": "USTRY: totalSupply() equals mints minus burns, to the last unit, on all 89 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -416,7 +416,7 @@
   },
   {
    "id": "supply_GILTS",
-   "name": "GILTS: totalSupply() equals mints minus burns, to the last unit, on all 88 days",
+   "name": "GILTS: totalSupply() equals mints minus burns, to the last unit, on all 89 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -434,7 +434,7 @@
   },
   {
    "id": "supply_EUROB",
-   "name": "EUROB: totalSupply() equals mints minus burns, to the last unit, on all 88 days",
+   "name": "EUROB: totalSupply() equals mints minus burns, to the last unit, on all 89 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -452,7 +452,7 @@
   },
   {
    "id": "supply_KTB",
-   "name": "KTB: totalSupply() equals mints minus burns, to the last unit, on all 88 days",
+   "name": "KTB: totalSupply() equals mints minus burns, to the last unit, on all 89 days",
    "status": "pass",
    "detail": "diff=[] missing=[]"
   },
@@ -530,7 +530,7 @@
   },
   {
    "id": "missing_days",
-   "name": "No missing day from 2024-09-03 to 2026-12-24",
+   "name": "No missing day from 2024-09-03 to 2026-12-25",
    "status": "pass",
    "detail": "[]"
   },
@@ -579,7 +579,7 @@
    "id": "buidl_payout_rate",
    "name": "BUIDL: batch payouts of the last 30 days run at 1% to 8% a year (basis for the label 'likely income')",
    "status": "pass",
-   "detail": "3.956"
+   "detail": "3.966"
   }
  ]
 }
